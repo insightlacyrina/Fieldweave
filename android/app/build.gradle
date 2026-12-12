@@ -1,0 +1,65 @@
+import org.gradle.api.file.FileSystemOperations
+import javax.inject.Inject
+
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace = 'com.fieldweave.android'
+    compileSdk = 35
+
+    defaultConfig {
+        applicationId = 'com.fieldweave.android'
+        minSdk = 26
+        targetSdk = 35
+        versionCode = 3
+        versionName = '0.4.2'
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+@CacheableTask
+abstract class StageSpatialAssets extends DefaultTask {
+    @InputDirectory
+    @PathSensitive(PathSensitivity.RELATIVE)
+    abstract DirectoryProperty getPersonalHrtf()
+
+    @InputDirectory
+    @PathSensitive(PathSensitivity.RELATIVE)
+    abstract DirectoryProperty getCenterElevation()
+
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDirectory()
+
+    @Inject
+    abstract FileSystemOperations getFiles()
+
+    @TaskAction
+    void stage() {
+        files.sync {
+            into outputDirectory
+            from(personalHrtf) {
+                into 'PersonalHRTF'
+            }
+            from(centerElevation) {
+                into 'CenterElevation'
+            }
+        }
+    }
+}
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        def sources = rootProject.layout.projectDirectory.dir('../Sources')
+        def stageAssets = tasks.register("stage${variant.name.capitalize()}SpatialAssets", StageSpatialAssets) {
+            personalHrtf.set(sources.dir('FieldWeave/Resources/PersonalHRTF'))
+            centerElevation.set(sources.dir('FieldWeaveCore/Resources/CenterElevation'))
+        }
+        variant.sources.assets.addGeneratedSourceDirectory(stageAssets) { it.outputDirectory }
+    }
+}

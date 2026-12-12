@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- An independent UID is essential for the self-capture exclusion test. -->
+    <application android:allowAudioPlaybackCapture="true" android:label="FieldWeave test source">
+        <activity android:name="com.fieldweave.android.test.ToneActivity" android:exported="true" />
+    </application>
+</manifest>

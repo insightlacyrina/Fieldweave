@@ -1,0 +1,20 @@
+<resources>
+    <style name="Theme.FieldWeave" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#060A0F</item>
+        <item name="android:colorAccent">#59B2FF</item>
+        <item name="android:statusBarColor">#060A0F</item>
+        <item name="android:navigationBarColor">#060A0F</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <style name="Theme.FieldWeave.Dialog" parent="android:style/Theme.Material.Dialog.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.58</item>
+        <item name="android:colorAccent">#59B2FF</item>
+        <item name="android:navigationBarColor">#060A0F</item>
+        <item name="android:windowMinWidthMajor">0dp</item>
+        <item name="android:windowMinWidthMinor">0dp</item>
+    </style>
+</resources>

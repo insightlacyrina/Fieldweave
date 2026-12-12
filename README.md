@@ -2,6 +2,8 @@
 
 Swift 原生 macOS 耳机声场塑形与空间音频渲染应用。采用 **SwiftUI + Metal + 纯 Swift DSP** 架构，原生交互与 FIR 滤波器编译运行于本地（无需浏览器、Python 或 Node.js 运行时）；实时音频捕获与卷积由 CamillaDSP 与 BlackHole 驱动。
 
+原生 Android 版提供手机和平板布局，支持本地播放、声场调节和离线 WAV 渲染，并复用桌面版的七组 HRTF 测量数据。Android 10 起可免 Root 监听允许共享的媒体，并尝试接管兼容播放器的音效会话。见 [Android 使用与构建](android/README.md)。
+
 ---
 
 ## 运行与构建
